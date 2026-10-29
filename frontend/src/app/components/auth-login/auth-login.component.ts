@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-auth-login',
@@ -7,6 +8,31 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './auth-login.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AuthLoginComponent {
+export class AuthLoginComponent implements OnInit {
   passwordVisible = false;
+
+  formControl!: FormGroup;
+
+  ngOnInit(): void {
+    this.formControl = new FormGroup({
+      email: new FormControl('', [Validators.email, Validators.required]),
+      password: new FormControl('', [
+        Validators.minLength(8),
+        Validators.required,
+        Validators.maxLength(255),
+      ]),
+    });
+  }
+
+  onSubmit() {
+    console.log(this.formControl.value);
+  }
+
+  get email() {
+    return this.formControl.get('email');
+  }
+
+  get password() {
+    return this.formControl.get('password');
+  }
 }
