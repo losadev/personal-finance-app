@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ApiRestService } from '@app/services/api-rest.service';
+import { environment } from 'src/environments/environment.development';
 
 @Component({
   selector: 'app-auth-login',
@@ -13,6 +15,8 @@ export class AuthLoginComponent implements OnInit {
 
   formControl!: FormGroup;
 
+  constructor(private apiRestService: ApiRestService) {}
+
   ngOnInit(): void {
     this.formControl = new FormGroup({
       email: new FormControl('', [Validators.email, Validators.required]),
@@ -25,7 +29,9 @@ export class AuthLoginComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log(this.formControl.value);
+    this.apiRestService
+      .post(environment.apiUrl, this.formControl.value)
+      .subscribe((res) => console.log(res));
   }
 
   get email() {
