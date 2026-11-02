@@ -14,4 +14,35 @@
 
 .auth-content {
   @apply flex flex-1 items-center justify-center px-4 py-6;
+  min-width: 0;
+}
+
+@media (min-width: 40rem) {
+  .auth-content {
+    padding: var(--finance-space-400);
+  }
+}
+
+@media (min-width: 64rem) {
+  :host {
+    flex-direction: row;
+    padding: var(--finance-space-250);
+  }
+
+  .auth-header {
+    width: 40%;
+    max-width: 35rem;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: var(--finance-space-500);
+    border-radius: var(--finance-radius-card);
+    background-image: url('/assets/images/illustration-authentication.svg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .auth-content {
+    padding: var(--finance-space-500);
+  }
 }

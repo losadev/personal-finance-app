@@ -1,7 +1,8 @@
 <section class="finance-card finance-stack" aria-labelledby="login-heading">
   <h1 class="finance-text-1" id="login-heading">Login</h1>
 
-  <form class="finance-form" (submit)="$event.preventDefault()">
+  <form class="finance-form" [formGroup]="formControl"
+    (submit)="onSubmit()">
     <div class="finance-form-fields">
       <div class="finance-field">
         <label class="finance-label" for="login-email">Email</label>
@@ -12,9 +13,13 @@
           type="email"
           autocomplete="username"
           spellcheck="false"
-          required
-        >
+          formControlName="email"
+          required>
       </div>
+
+      @if(email?.invalid && email?.touched) {
+      <span class="text-red-700">Tu correo electrónico es inválido.</span>
+      }
 
       <div class="finance-field">
         <label class="finance-label" for="login-password">Password</label>
@@ -25,26 +30,28 @@
             name="password"
             [type]="passwordVisible ? 'text' : 'password'"
             autocomplete="current-password"
-            required
-          >
+            formControlName="password"
+            required>
           <button
             class="finance-input-action"
             type="button"
             [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
             aria-controls="login-password"
             [attr.aria-pressed]="passwordVisible"
-            (click)="passwordVisible = !passwordVisible"
-          >
+            (click)="passwordVisible = !passwordVisible">
             <img
               [src]="passwordVisible ? 'assets/images/icon-hide-password.svg' : 'assets/images/icon-show-password.svg'"
-              alt=""
-            >
+              alt>
           </button>
         </div>
+        @if(password?.invalid && password?.touched) {
+        <span class="text-red-700">Tu contraseña es inválida.</span>
+        }
       </div>
     </div>
 
-    <button class="finance-button finance-button--primary finance-button--block" type="submit">Login</button>
+    <button class="finance-button finance-button--primary finance-button--block"
+      type="submit">Login</button>
   </form>
 
   <p class="finance-inline-prompt">
