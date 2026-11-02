@@ -37,7 +37,7 @@ class AuthController
             $request->session()->regenerate();
 
             return response()->json([
-                "message" => "Se ha loegueado exitosamente",
+                "message" => "Se ha logueado exitosamente",
                 "success" => true,
                 "data" => $request->session()->getId()
             ]);
