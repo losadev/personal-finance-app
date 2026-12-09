@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ApiRestService } from '@app/services/api-rest.service';
-import { environment } from 'src/environments/environment.development';
+import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-auth-login',
