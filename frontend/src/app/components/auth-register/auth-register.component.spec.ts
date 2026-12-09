@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterModule } from '@angular/router';
 
 import { AuthRegisterComponent } from './auth-register.component';
 
@@ -8,7 +9,8 @@ describe('AuthRegisterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AuthRegisterComponent]
+      declarations: [AuthRegisterComponent],
+      imports: [RouterModule.forRoot([])],
     })
     .compileComponents();
 
