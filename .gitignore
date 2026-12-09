@@ -38,5 +38,5 @@ vscode
 .claude
 CLAUDE.md
 node_modules/
-/frontend/dist
+/frontend/dist/
 /frontend/.angular
